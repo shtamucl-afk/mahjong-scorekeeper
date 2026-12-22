@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>雀誌 | 香港麻雀計分</title>
+<style>
+:root{color-scheme:light;--paper:#faf6ec;--card:#fffdf8;--ink:#243229;--muted:#6a746d;--line:#e8e2d2;
+--green:#1f6b4a;--green2:#e1efe4;--red:#b8403a;--red2:#f9e3de;--gold:#a8731a;--gold2:#fbefd0;--blue:#2c6a8c;--blue2:#dfecf3;--deep:#1c4a36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Noto Sans TC','PingFang HK','Microsoft JhengHei',system-ui,sans-serif}
+header{background:var(--deep);color:#fff;border-bottom:4px solid var(--red);padding:16px max(18px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800;letter-spacing:.18em}.brand i{color:#ff8a7e;font-style:normal}
+.sub{font-size:12px;color:#b8d6c6;letter-spacing:.08em}
+.winds{display:flex;gap:6px}.winds span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.winds .w0,.sb.s0{background:#b8403a}.winds .w1,.sb.s1{background:#2f8a5e}.winds .w2,.sb.s2{background:#c58e2c}.winds .w3,.sb.s3{background:#3c86ad}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--red)}
+h1{font-size:28px;margin:4px 0}h2{font-size:18px;margin:0 0 14px}
+p{margin:6px 0}.hint{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.tab{--dot:var(--green);font:inherit;border:0;cursor:pointer;border-radius:999px;padding:10px 18px;background:#efe9d8;color:#5b655e;font-weight:700}
+.tab::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--dot)}
+.tab[data-c=red]{--dot:var(--red)}.tab[data-c=gold]{--dot:var(--gold)}.tab[data-c=blue]{--dot:var(--blue)}
+.tab.on{color:#fff}.tab.on::before{background:#fff}
+.tab.on[data-c=green]{background:var(--green)}.tab.on[data-c=red]{background:var(--red)}.tab.on[data-c=gold]{background:var(--gold)}.tab.on[data-c=blue]{background:var(--blue)}
+.view{display:none}.view.on{display:block}.hidden{display:none!important}
+.card{--accent:var(--green);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 6px 20px rgba(60,45,20,.05)}
+.card.red{--accent:var(--red)}.card.gold{--accent:var(--gold)}.card.blue{--accent:var(--blue)}
+.lbl{display:block;font-size:13px;font-weight:700;color:#58635c;margin:18px 0 8px}.lbl small{font-weight:400;color:var(--muted);margin-left:6px}
+.card>.lbl:first-of-type{margin-top:0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.sticky{position:sticky;top:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff;font-size:12px;font-weight:800;margin-right:6px}
+input[type=text],input[type=date],input[type=number]{font:inherit;width:100%;padding:11px 12px;border:1.5px solid #d9d1bb;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+button:focus-visible,input:focus-visible{outline:3px solid #e5a758;outline-offset:2px}
+.btn{font:inherit;border:0;border-radius:10px;padding:12px 18px;font-weight:750;cursor:pointer;background:#efe9d8;color:#3d4a42}
+.btn.green{background:var(--green);color:#fff}.btn.red{background:var(--red);color:#fff}.btn.danger{background:var(--red2);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{--c:var(--green);--c2:var(--green2);font:inherit;cursor:pointer;border:1.5px solid var(--c);background:var(--c2);color:var(--c);border-radius:11px;padding:9px 14px;font-weight:700;display:inline-flex;gap:7px;align-items:center;min-height:42px}
+.chip.on{background:var(--c);color:#fff}.chip:disabled{opacity:.3;cursor:not-allowed}
+.chip b{font-weight:800;opacity:.85}
+.chip .tile{font-size:22px;line-height:1;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif}
+.chip em.dl{font-style:normal;font-size:11px;font-weight:800;background:#fff;color:var(--c);border:1px solid var(--c);border-radius:6px;padding:0 5px}
+.faanchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}.faanchips .chip{justify-content:center;padding:9px 0;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opt{--c:var(--green);--c2:var(--green2);text-align:left;font:inherit;cursor:pointer;border:1.5px solid var(--line);border-left:6px solid var(--c);background:#fff;border-radius:12px;padding:12px 14px;color:var(--ink)}
+.opt b{display:block;color:var(--c)}.opt span{display:block;font-size:13px;color:var(--muted)}
+.opt.on{background:var(--c2);border-color:var(--c)}.opt.on b::after{content:' ✓'}
+.baseIn{margin-top:10px;max-width:220px}.baseIn label{font-size:13px;color:var(--muted)}
+.banner{--wc:var(--red);display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--wc);border-radius:16px;padding:14px 18px;margin-top:18px}
+.bigw{width:66px;height:66px;border-radius:16px;background:var(--wc);color:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;flex:none}
+.bt{font-size:22px;font-weight:800;color:var(--wc)}.bd{color:var(--muted)}.bd b{color:var(--ink)}
+.bwinds{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.bw{--c:var(--green);display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--c);background:#fff;border-radius:10px;padding:4px 10px 4px 4px;font-size:14px;font-weight:700}
+.bw b{background:var(--c);color:#fff;border-radius:6px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.bw.dealer{background:var(--c);color:#fff}.bw.dealer b{background:#fff;color:var(--c)}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.score{--c:var(--green);--c2:var(--green2);background:var(--c2);border-top:5px solid var(--c);border-radius:14px;padding:14px 10px;text-align:center}
+.score .seat{font-size:12px;font-weight:800;color:var(--c);letter-spacing:.1em}.score .nm{font-weight:700;margin:2px 0;overflow-wrap:anywhere}
+.score .amt{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}.zero{color:var(--blue)}
+.notice{border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px;background:var(--green2);color:#174d36;border-left:4px solid var(--green)}
+.notice.gold{background:var(--gold2);color:#6f4a0c;border-color:var(--gold)}.notice.red{background:var(--red2);color:#8c2e29;border-color:var(--red)}
+.rnds{max-height:430px;overflow:auto}
+.rnd{--c:var(--green);--c2:var(--green2);display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--c2);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.rnd b{color:var(--c)}.rnd .amt{font-weight:800;color:var(--green);white-space:nowrap}.rnd .rs{display:block;font-size:12px;color:var(--muted)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1.5px dashed #d9d1bb;border-radius:12px}
+.pgroup{margin-top:18px}.ph{--c:var(--green);display:flex;align-items:center;gap:8px;font-weight:800;color:var(--c);margin-bottom:8px}.ph i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pat{--c:var(--green);--c2:var(--green2);display:block;width:100%;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:var(--ink)}
+.pat.box{cursor:default}
+.pat .pf{float:right;background:var(--c);color:#fff;border-radius:999px;padding:1px 11px;font-weight:800;font-size:13px}
+.pat .pn{font-weight:800;color:var(--c)}.pat .pd{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pat .tl{display:block;font-size:26px;line-height:1.4;margin-top:4px;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif;word-break:break-all}
+.pat.on{background:var(--c2);border-color:var(--c)}.pat.on .pn::after{content:' ✓'}.pat.dim{opacity:.6}
+.pat .chips{margin-top:8px}
+.ctx{background:#fbf7ea;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:6px}
+.ctx .lbl:first-child{margin-top:0}
+.total{background:var(--deep);color:#fff;border-radius:14px;padding:18px}.total small{color:#b8d6c6}.total b{font-size:40px;line-height:1.1}
+.pill{display:inline-block;background:#ffffff26;border-radius:999px;padding:2px 11px;margin:6px 6px 0 0;font-size:13px}
+#calcPay .hint{margin-top:10px}
+.pay{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}.pay.d{background:var(--red2);color:#8c2e29}.pay.s{background:var(--green2);color:#174d36}.pay.on{outline:2px solid currentColor}
+.tw{overflow-x:auto}
+table.mt{width:100%;min-width:560px;border-collapse:separate;border-spacing:0 6px}
+.mt th{font-size:12px;color:var(--muted);text-align:left;padding:2px 12px;font-weight:700}
+.mt td{padding:9px 12px;background:var(--bg);color:var(--fg)}.mt td:first-child{border-radius:10px 0 0 10px}.mt td:last-child{border-radius:0 10px 10px 0}
+.mt tr.t0{--bg:#e4f1e6;--fg:#1d6342}.mt tr.t1{--bg:#dfecf4;--fg:#245f80}.mt tr.t2{--bg:#faeccb;--fg:#7a4f0b}.mt tr.t3{--bg:#f8dfda;--fg:#a1342e}
+.mt tr.off td{opacity:.35}.mt tr.cap td{opacity:.6}
+.mt .big{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}.mt .tiny{display:block;font-size:12px;font-weight:600;opacity:.9}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;background:#ffffffb0;vertical-align:middle}
+.mt input{width:120px;padding:6px 9px;font-weight:800;font-size:16px}
+.arch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}.arch:last-child{border:0}
+.mini{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin:4px 6px 0 0;background:#efe9d8}
+#msg{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;max-width:92vw;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.overlay{position:fixed;inset:0;background:rgba(28,40,32,.45);display:grid;place-items:center;z-index:70;padding:16px}
+.dlg{background:#fff;border-radius:16px;padding:22px;max-width:380px;width:100%;border-top:5px solid var(--red)}
+footer{text-align:center;color:#8b948d;font-size:12px;padding:10px 0 30px}
+
+.ab{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{padding:8px 13px;font-size:14px}
+table.rt{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}
+.rt th{font-size:12px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.rt td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt th.n,.rt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt td.n{font-weight:700}.rt td.n.pos{background:var(--green2)}.rt td.n.neg{background:var(--red2)}
+.rt tr.draw td{color:var(--muted);background:#f3f1ea}
+.rt tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0;font-size:15px}
+
+.st{margin-top:10px;text-align:left;font-size:12px}
+.st .g{background:#ffffffb8;border-radius:9px;padding:7px 9px;margin-top:6px}
+.st .gt{font-weight:800;margin-bottom:2px;display:flex;justify-content:space-between;gap:6px}
+.st .g.w .gt{color:var(--green)}.st .g.l .gt{color:var(--red)}
+.st .ln{display:flex;justify-content:space-between;gap:6px;color:#4b5750;line-height:1.7}
+.st .ln b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.st .g.w .ln b{color:var(--green)}.st .g.l .ln b{color:var(--red)}
+.st .ln.z{opacity:.55}
+
+.qh{--c:var(--red);display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:15px;color:var(--c);margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--c)}
+.qh:first-child{margin-top:0}.qh small{font-weight:700;color:var(--muted);font-size:13px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.sticky{position:static}.scores{grid-template-columns:1fr 1fr}.fields.four{grid-template-columns:1fr 1fr}.bwinds{margin-left:0}}
+@media(max-width:560px){.fields{grid-template-columns:1fr}h1{font-size:23px}.score .amt{font-size:21px}.card{padding:15px}}
+
+/* ===== compact one-screen faan calculator ===== */
+.cc{padding:12px 14px 8px}
+.ctxw{display:flex;flex-wrap:wrap;gap:0 18px;background:#fbf7ea;border:1.5px solid var(--line);border-radius:12px;padding:4px 10px;margin-bottom:4px}
+.cg{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line)}
+.cg:last-child{border-bottom:0}
+.ctxw .cg{border:0;flex:1 1 auto}
+.gl{flex:none;width:36px;font-weight:800;font-size:13px;color:var(--c,#58635c);padding-top:10px;line-height:1.2}
+.ctxw .gl{width:auto}
+.gc{display:flex;flex-wrap:wrap;gap:5px 6px;flex:1;min-width:0}
+.cn{flex:1 1 100%;margin:0 0 4px;font-size:12px;color:var(--muted)}
+.chip.sm{min-height:36px;padding:5px 10px;font-size:14px;gap:5px}
+.pw,.mw{--c:var(--green);--c2:var(--green2);display:inline-flex;align-items:stretch;border:1.5px solid var(--c);border-radius:10px;background:#fff;overflow:hidden}
+.pw.on{background:var(--c)}.pw.dim{opacity:.55}
+.pc{font:inherit;font-weight:700;font-size:14px;color:var(--c);background:transparent;border:0;padding:0 2px 0 8px;min-height:36px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.pc i{font-style:normal;font-size:12px;font-weight:800;min-width:20px;height:20px;border-radius:10px;background:var(--c2);color:var(--c);display:inline-grid;place-items:center;padding:0 4px}
+.pw.on .pc{color:#fff}.pw.on .pc i{background:#ffffff38;color:#fff}
+.inf{font:inherit;border:0;background:transparent;color:var(--c);width:28px;display:grid;place-items:center;cursor:pointer;padding:0;opacity:.7}
+.pw.on .inf{color:#fff;opacity:.9}
+.inf .ic{width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;font:italic 700 11px/13px Georgia,serif;text-align:center}
+.ml{display:flex;align-items:center;padding-left:8px;font-weight:700;font-size:14px;color:var(--c)}
+.mi{font:inherit;font-weight:800;font-size:14px;color:var(--c);background:transparent;border:0;border-left:1.5px solid var(--c);min-width:40px;min-height:36px;padding:0 9px;cursor:pointer}
+.mi.on{background:var(--c);color:#fff}.mi:disabled{opacity:.4;cursor:not-allowed}
+.ft{margin:6px 2px 4px;font-size:12px}
+.rbar{position:sticky;bottom:0;z-index:30;margin-top:8px;background:var(--deep);color:#fff;border-radius:14px 14px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(20,40,30,.22)}
+.rb1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rtot{display:flex;align-items:baseline;gap:6px}.rtot small{color:#b8d6c6;font-size:12px}.rtot b{font-size:26px;line-height:1.1}
+.rp{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 150px;min-width:0}.rp .pill{margin:0;padding:1px 9px;font-size:12px}
+.rbt{display:flex;gap:6px;margin-left:auto}
+.rbar .btn.sm{padding:8px 12px;font-size:14px}.rbar .btn:not(.red){background:#ffffff2a;color:#fff}
+.rpay{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:#c7dfd8;margin-top:4px}
+.rpay .pp.on{color:#fff;font-weight:800}
+.rwarn .wn{font-size:12px;color:#ffd98a;margin-top:3px;line-height:1.35}
+.dlg.info{max-width:420px}
+.ih{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:6px}.ih b{font-weight:800}
+.ih .ipill{color:#fff;border-radius:999px;padding:1px 12px;font-size:14px;font-weight:800}
+.id{font-size:15px;color:#3f4b44;margin:4px 0 8px}
+.it{font-size:30px;line-height:1.5;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols',sans-serif;word-break:break-all;background:#fbf7ea;border-radius:10px;padding:6px 10px}
+body.calc .top,body.calc footer{display:none}
+body.calc header{padding-top:6px;padding-bottom:6px;border-bottom-width:3px}body.calc .brand{font-size:20px}body.calc header .sub{display:none}body.calc .winds span{width:24px;height:24px;font-size:12px;border-radius:6px}
+body.calc main{padding-top:8px;padding-bottom:0}body.calc .tabs{margin:8px 0 6px}
+.rp:empty,.rpay:empty{display:none}
+.inf{width:24px}.inf .ic{width:15px;height:15px;font-size:10px;line-height:12px}
+@media(max-width:560px){
+.rp{order:3;flex:1 1 100%}.rtot b{font-size:24px}
+header{padding:8px 14px;border-bottom-width:3px}.brand{font-size:19px}header .sub{display:none}.winds span{width:24px;height:24px;font-size:12px;border-radius:6px}
+main{padding:10px 10px 24px}.eyebrow{display:none}h1{font-size:19px;margin:0}.top{align-items:center}
+.tabs{margin:8px 0 2px;gap:4px;flex-wrap:nowrap}.tab{padding:7px 10px;font-size:14px;flex:1 1 auto;text-align:center}.tab::before{display:none}.hint#subheading{font-size:12px}
+.cc{padding:6px 8px 4px}.pc{font-size:13px;padding:0 3px 0 8px;min-height:34px}.inf{width:22px}.inf .ic{width:14px;height:14px;font-size:10px;line-height:11px}.chip.sm{padding:4px 8px;min-height:34px;font-size:13px;gap:4px}.chip.sm b{font-size:12px}.chip em.dl{font-size:10px;padding:0 3px}.ctxw{padding:2px 6px}.cg{padding:4px 0}.mi{min-height:34px}.mi{min-height:36px;padding:0 8px;min-width:36px}.ml{padding-left:8px;font-size:13px}
+.gc{gap:5px}.gl{width:34px;font-size:12px}.cg{gap:6px}
+}
+@media(max-height:800px) and (min-width:561px){header{padding-top:8px;padding-bottom:8px}.eyebrow{display:none}h1{font-size:22px;margin:0}.tabs{margin:10px 0 2px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">雀誌 <i>●</i></div><div class="sub">香港麻雀 · 計分手帳</div></div>
+  <div class="winds" aria-hidden="true"><span class="w0">東</span><span class="w1">南</span><span class="w2">西</span><span class="w3">北</span></div>
+</header>
+<div id="msg" class="notice hidden" role="status" aria-live="polite"></div>
+<div id="ask" class="overlay hidden" role="dialog" aria-modal="true"><div class="dlg"><p id="askText"></p><div class="row"><button type="button" class="btn red" id="askYes">確定</button><button type="button" class="btn" id="askNo">取消</button></div></div></div>
+<div id="info" class="overlay hidden" role="dialog" aria-modal="true"><div class="dlg info"><div id="infoBody"></div><div class="row"><button type="button" class="btn" id="infoClose">關閉</button></div></div></div>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">MAHJONG SCOREKEEPER</div><h1 id="heading">開始你的雀局</h1><div class="hint" id="subheading"></div></div>
+    <div class="row" style="margin:0"><button type="button" class="btn hidden" id="closeGame">結束牌局</button><button type="button" class="btn green" id="newGame">＋ 新建牌局</button></div>
+  </div>
+  <nav class="tabs" aria-label="主要功能">
+    <button type="button" class="tab on" data-tab="home" data-c="green">目前牌局</button>
+    <button type="button" class="tab" data-tab="calc" data-c="red">番數計算器</button>
+    <button type="button" class="tab" data-tab="settings" data-c="gold">牌局設定</button>
+    <button type="button" class="tab" data-tab="history" data-c="blue">歷史牌局</button>
+  </nav>
+
+  <section id="home" class="view on">
+    <div id="empty" class="card"><h2>歡迎使用雀誌</h2><p class="hint">請先建立牌局，設定四位玩家及計分規則。</p><div class="row"><button type="button" class="btn green" id="start">＋ 建立牌局</button></div></div>
+    <div id="live" class="hidden">
+      <div id="banner" class="banner"></div>
+      <div id="scores" class="scores"></div>
+      <div class="two">
+        <div class="card">
+          <h2>記錄新一鋪</h2>
+          <span class="lbl">結果</span><div id="resultChips" class="chips"></div>
+          <div id="winBox">
+            <span class="lbl">食糊玩家 <small>顏色牌為目前門風，「莊」為莊家</small></span><div id="winnerChips" class="chips"></div>
+            <span class="lbl">食糊方式</span><div id="typeChips" class="chips"></div>
+            <div id="discardWrap"><span class="lbl">出銃玩家</span><div id="discardChips" class="chips"></div></div>
+            <span class="lbl">總番數 <small>請包括自摸等加番</small></span><div id="faanChips" class="faanchips"></div>
+          </div>
+          <div id="preview" class="notice" aria-live="polite"></div>
+          <div class="row" style="margin-top:0"><button type="button" class="btn green" id="saveRound">儲存這一鋪</button><button type="button" class="btn" id="openCalc">用番數計算器</button></div>
+          <p class="hint" style="margin-top:12px">已儲存的紀錄不可修改；如輸入錯誤，只可刪除最後一鋪，圈風及莊家會一併還原。</p>
+        </div>
+        <div class="card red">
+          <div class="top" style="align-items:center"><h2 style="margin:0">每鋪紀錄</h2><button type="button" class="btn danger" id="undo">刪除最後一鋪</button></div>
+          <div id="rounds" class="rnds" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc" class="view">
+    <div class="card red cc">
+      <div id="calcCtx" class="ctxw"></div>
+      <div id="patternGroups"></div>
+      <p class="hint ft">番種參考 mahjonggame.hk。圓點數字為番數，按「i」看牌例說明；例牌獨立計算，不與其他番種疊加。計算器不會自動儲存成績。</p>
+    </div>
+    <div class="rbar" id="rbar">
+      <div class="rb1">
+        <div class="rtot"><small>合計</small><b id="calcTotal">0 番</b></div>
+        <div id="calcPills" class="rp"></div>
+        <div class="rbt"><button type="button" class="btn sm" id="clear">清除</button><button type="button" class="btn red sm" id="apply">帶入目前牌局</button></div>
+      </div>
+      <div id="calcPay" class="rpay"></div>
+      <div id="calcWarn" class="rwarn"></div>
+    </div>
+  </section>
+
+  <section id="settings" class="view">
+    <div class="card gold">
+      <h2 id="setTitle">牌局設定</h2>
+      <div class="fields">
+        <div><label class="lbl" for="setName" style="margin-top:0">牌局名稱</label><input id="setName" type="text" placeholder="例如：星期六雀局"></div>
+        <div><label class="lbl" for="setDate" style="margin-top:0">牌局日期</label><input id="setDate" type="date"></div>
+      </div>
+      <span class="lbl">玩家座位 <small>開局時的座位；圈風在莊家由北位傳回東位時轉換</small></span>
+      <div class="fields four">
+        <div><label for="p0"><span class="sb s0">東</span>東位</label><input id="p0" type="text"></div>
+        <div><label for="p1"><span class="sb s1">南</span>南位</label><input id="p1" type="text"></div>
+        <div><label for="p2"><span class="sb s2">西</span>西位</label><input id="p2" type="text"></div>
+        <div><label for="p3"><span class="sb s3">北</span>北位</label><input id="p3" type="text"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn" id="shuffle">🎲 隨機排位</button><span class="hint">打亂四位玩家的座位（東、南、西、北）</span></div>
+      <span class="lbl">開局圈風</span><div id="startQuan" class="chips"></div>
+      <span class="lbl">開局莊家</span><div id="startDealer" class="chips"></div>
+      <p class="hint" id="startHint" style="margin-top:8px"></p>
+      <span class="lbl">流局處理</span><div id="drawCards" class="opts"></div>
+      <span class="lbl">花牌</span><div id="flowerCards" class="opts"></div>
+      <span class="lbl">起糊番數</span><div id="minChips" class="faanchips"></div>
+      <span class="lbl">爆棚（封頂）番數</span><div id="maxChips" class="faanchips"></div>
+      <span class="lbl">計錢方法</span><div id="methodCards" class="opts"></div>
+      <div id="baseGroup">
+        <span class="lbl">每份底數（港元）</span><div id="baseChips" class="chips"></div>
+        <div class="baseIn"><label for="baseInput">或自行輸入</label><input id="baseInput" type="number" min="0.01" step="0.01"></div>
+      </div>
+      <span class="lbl">出銃付款方式</span><div id="payCards" class="opts"></div>
+      <span class="lbl">自摸每家付款份數</span><div id="selfChips" class="chips"></div>
+      <p class="hint" style="margin-top:8px">自摸是否加番，請在「番數計算器」內選擇。</p>
+    </div>
+    <div class="card">
+      <h2>金額對照表</h2>
+      <p class="hint" id="mtHint"></p>
+      <div class="tw"><table class="mt"><thead><tr><th>番數</th><th>每份金額</th><th>出銃 · 贏家收</th><th>自摸 · 贏家收</th></tr></thead><tbody id="mtBody"></tbody></table></div>
+      <div class="notice gold">修改規則只影響之後新增的紀錄，已儲存的每鋪金額不會改變。</div>
+      <div class="row" style="margin-top:0"><button type="button" class="btn green" id="saveSettings">儲存設定</button></div>
+    </div>
+  </section>
+
+  <section id="history" class="view">
+    <div class="card blue"><div id="archList"><h2>歷史牌局</h2><p class="hint">可查看每鋪輸贏、重開牌局繼續計分、複製牌局（連玩家及規則）開新牌局，或刪除整個牌局。重開舊牌局時，目前牌局會先封存。</p><div id="archives"></div></div><div id="archDetail" class="hidden"></div></div>
+  </section>
+</main>
+<footer>雀誌 · 資料儲存於此瀏覽器 · 尚未連接 Firebase</footer>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const WIND=['東','南','西','北'],KEY='mahjong_page_v2',DR=['中','發','白'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';if(f)b.addEventListener('click',f);return b};
+const COL={red:['#b8403a','#f9e3de'],green:['#1f6b4a','#e1efe4'],gold:['#a8731a','#fbefd0'],blue:['#2c6a8c','#dfecf3'],plum:['#85467a','#f3e3ee'],ink:['#3d4a42','#e6e9e4']};
+const WINDCOL=['red','green','gold','blue'],PLAYCOL=['red','green','gold','blue'],TIERCOL=['green','blue','gold','red'];
+const setCol=(e,k)=>{e.style.setProperty('--c',COL[k][0]);e.style.setProperty('--c2',COL[k][1])};
+const tierOf=n=>n<=2?0:n<=5?1:n<=8?2:3;
+const today=()=>new Date().toLocaleDateString('en-CA');
+const r2=n=>Math.round(n*100)/100;
+const money=n=>{const v=r2(Math.abs(n));return(n<0&&v>0?'−':'')+'$'+v.toLocaleString('en-HK',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})};
+
+/* ---------- tiles ---------- */
+const cp=n=>String.fromCodePoint(n);
+const TL={m:n=>cp(0x1F007+n-1),s:n=>cp(0x1F010+n-1),p:n=>cp(0x1F019+n-1),w:n=>cp(0x1F000+n),dr:n=>cp(0x1F004+n),back:cp(0x1F02B),
+  season:n=>cp(0x1F026+n-1),plant:n=>cp([0x1F022,0x1F023,0x1F025,0x1F024][n-1])};
+const chow=(s,n)=>TL[s](n)+TL[s](n+1)+TL[s](n+2),pung=(s,n)=>TL[s](n).repeat(3),pair=(s,n)=>TL[s](n).repeat(2),kong=(s,n)=>TL[s](n).repeat(4);
+const J=(...a)=>a.join(' ');
+
+/* ---------- storage & game state ---------- */
+let data={games:[],current:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.games))data=s}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){say('無法寫入瀏覽器儲存，紀錄可能不會保留。',false)}};
+const active=()=>data.games.find(g=>g.id===data.current);
+
+function advance(st,res,w,r){
+  const stay=res==='draw'?r.drawStay!==false:w===st.d;
+  if(stay)return{q:st.q,d:st.d,streak:st.streak+1};
+  const d2=(st.d+1)%4;
+  return{q:d2===0?(st.q+1)%4:st.q,d:d2,streak:0};
+}
+function migrate(g){
+  if(!g.start||typeof g.start.q!=='number')g.start={q:0,d:0};
+  let st={q:g.start.q,d:g.start.d,streak:0};
+  g.rounds.forEach(rd=>{
+    if(!rd.next){rd.result=rd.result||'win';rd.quan=st.q;rd.dealer=st.d;rd.next=advance(st,rd.result,rd.w,rd.rules||{})}
+    st=rd.next;
+  });
+}
+data.games.forEach(migrate);
+const curState=g=>g.rounds.length?g.rounds[g.rounds.length-1].next:{q:g.start.q,d:g.start.d,streak:0};
+const windOf=(i,st)=>(i-st.d+4)%4;
+
+/* ---------- toast & confirm ---------- */
+function say(t,ok){const m=$('msg');m.textContent=t;m.className='notice'+(ok?'':' red');clearTimeout(say.t);say.t=setTimeout(()=>m.classList.add('hidden'),ok?3000:7000)}
+let askFn=null;
+function ask(t,fn){$('askText').textContent=t;askFn=fn;$('ask').classList.remove('hidden')}
+$('askYes').addEventListener('click',()=>{const f=askFn;askFn=null;$('ask').classList.add('hidden');if(f)f()});
+$('askNo').addEventListener('click',()=>{askFn=null;$('ask').classList.add('hidden')});
+
+/* ---------- money rules ---------- */
+function unit(f,r){const n=Math.max(0,Math.min(f,r.max,13));if(r.method==='custom')return Number(r.custom[n])||0;const b=Number(r.base)||0;if(r.method==='full')return b*2**n;return b*(n<=4?2**n:16*2**Math.floor((n-4)/2)*(n%2?1.5:1))}
+const discardSplit=(u,r)=>r.payment==='half'?{d:2*u,o:u}:{d:4*u,o:0};
+const defaultRules=()=>{const d={min:3,max:10,method:'half',base:1,payment:'full',selfPay:2,drawStay:true,flowers:false,custom:[]};d.custom=Array.from({length:14},(_,i)=>unit(i,{...d,max:13}));return d};
+const rulesOf=g=>{const d=defaultRules();if(!g||!g.rules)return d;const r={...d,...g.rules};r.custom=Array.from({length:14},(_,i)=>Number(g.rules.custom&&g.rules.custom[i])||d.custom[i]);r.drawStay=g.rules.drawStay!==false;r.flowers=!!g.rules.flowers;return clone(r)};
+
+/* ---------- UI helpers ---------- */
+function chip(text,o){o=o||{};const b=btn('chip'+(o.on?' on':'')+(o.sm?' sm':''),null,o.click);
+  if(o.tile)b.append(el('span','tile',o.tile));
+  if(o.badge)b.append(el('b',null,o.badge));
+  b.append(el('span',null,text));
+  if(o.dealer)b.append(el('em','dl','莊'));
+  b.disabled=!!o.disabled;setCol(b,o.col||'green');b.setAttribute('aria-pressed',o.on?'true':'false');return b}
+function optCard(o){const b=btn('opt'+(o.on?' on':''),null,o.click);b.append(el('b',null,o.title),el('span',null,o.desc));setCol(b,o.col);b.setAttribute('aria-pressed',o.on?'true':'false');return b}
+function showTab(id){document.body.classList.toggle('calc',id==='calc');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ---------- faan patterns (reference: mahjonggame.hk 計番表) ---------- */
+const GROUPS=[{k:'flower',n:'花牌',c:'plum'},{k:'bonus',n:'加番',c:'red'},{k:'shape',n:'牌型',c:'green'},{k:'suit',n:'一色',c:'blue'},{k:'big',n:'大牌',c:'gold'},{k:'limit',n:'例牌',c:'ink'}];
+const FLW7=Array.from({length:7},(_,i)=>i<4?TL.season(i+1):TL.plant(i-3)).join(''),FLW8=FLW7+TL.plant(4);
+const PAT=[
+{id:'ping',n:'平糊',f:1,g:'shape',k:'normal',d:'四組面子全部是順子，將眼可以是任何牌',t:J(chow('m',1),chow('m',4),chow('p',1),chow('s',7),pair('s',5))},
+{id:'dui',n:'對對糊',f:3,g:'shape',k:'normal',d:'四組面子全部是刻子或槓子，沒有順子',t:J(pung('m',2),pung('p',5),pung('s',8),pung('p',1),pair('m',6))},
+{id:'huayao',n:'花幺九',f:4,g:'shape',k:'normal',d:'只有幺九牌及字牌的對對糊；已包含對對糊，可另計番牌',t:J(pung('m',1),pung('s',9),pung('p',1),pung('w',0),pair('dr',0))},
+{id:'hun',n:'混一色',f:3,g:'suit',k:'normal',d:'只有一門數牌，加字牌',t:J(chow('m',1),chow('m',4),pung('dr',0),pung('w',1),pair('dr',2))},
+{id:'qing',n:'清一色',f:7,g:'suit',k:'normal',d:'整副牌只有一門數牌，沒有字牌',t:J(chow('m',1),chow('m',4),chow('m',7),pung('m',2),pair('m',5))},
+{id:'men',n:'門前清',f:1,g:'bonus',k:'normal',d:'沒有上、碰、槓過任何牌而食糊（標準計法連暗槓也不算門前清）',t:J(TL.back.repeat(3),TL.back.repeat(3),TL.back.repeat(3),TL.back.repeat(3),TL.back.repeat(2))},
+{id:'self',n:'自摸',f:1,g:'bonus',k:'normal',d:'自己摸到食糊的牌，不是食別人打出的牌',t:TL.p(5)},
+{id:'dragons',special:'dragons',g:'bonus',k:'special'},
+{id:'menf',n:'門風',f:1,g:'bonus',k:'normal',d:'自己座位風的刻子或槓子'},
+{id:'quan',n:'圈風',f:1,g:'bonus',k:'normal',d:'當圈風牌的刻子或槓子'},
+{id:'haidi',n:'海底撈月',f:1,g:'bonus',k:'normal',d:'食全局最後一隻牌（自摸另加自摸 1 番）'},
+{id:'qiang',n:'搶槓',f:1,g:'bonus',k:'normal',d:'別家加槓的牌正是你聽的牌，搶槓食糊（食出銃）',t:TL.p(3)},
+{id:'gang',n:'槓上開花',f:1,g:'bonus',k:'normal',d:'開槓後補牌自摸：槓上開花 1 番加自摸 1 番，共 2 番',t:kong('s',5)},
+{id:'wu',n:'無花',f:1,g:'flower',k:'normal',d:'沒有任何花牌或季節牌（只限打花牌的枱）'},
+{id:'zheng',special:'zheng',g:'flower',k:'special'},
+{id:'tai',n:'一台花',f:2,g:'flower',k:'normal',d:'集齊梅蘭菊竹或春夏秋冬一套四隻；同一套的正花不再另計',t:TL.season(1)+TL.season(2)+TL.season(3)+TL.season(4)},
+{id:'huahu',n:'花糊',f:2,g:'flower',k:'only',d:'集齊七隻花牌即時食糊：2 番加自摸 1 番，共 3 番',t:FLW7},
+{id:'dahua',n:'大花糊（八仙過海）',f:8,g:'flower',k:'only',d:'集齊八隻花牌即時食糊',t:FLW8},
+{id:'xiao',n:'小三元',f:5,g:'big',k:'normal',d:'兩組三元牌刻子加第三種作將眼；已包含兩組三元牌',t:J(pung('dr',0),pung('dr',1),pair('dr',2),chow('m',1),chow('p',4))},
+{id:'xiaosi',n:'小四喜',f:6,g:'big',k:'normal',d:'三組風牌刻子加第四種風作將眼；已包含混一色，可另計門風、圈風及對對糊',t:J(pung('w',0),pung('w',1),pung('w',2),pair('w',3),chow('m',1))},
+{id:'da',n:'大三元',f:8,g:'big',k:'normal',d:'中、發、白三組刻子或槓子；已包含三組三元牌',t:J(pung('dr',0),pung('dr',1),pung('dr',2),chow('m',1),pair('m',5))},
+{id:'kan',n:'坎坎糊',f:8,g:'big',k:'normal',d:'沒有碰過、槓過的對對糊；不另計對對糊及門前清（有些枱當例牌）',t:J(pung('m',2),pung('p',5),pung('s',8),pung('p',1),pair('m',6))},
+{id:'lian',n:'連槓開花',f:8,g:'big',k:'normal',d:'連續開兩個或以上的槓之後自摸食糊',t:J(kong('s',2),kong('p',7))},
+{id:'ziyi',n:'字一色',f:10,g:'limit',k:'limit',d:'整副牌只有字牌（風牌及三元牌）',t:J(pung('w',0),pung('w',1),pung('dr',0),pung('dr',1),pair('w',3))},
+{id:'qingyao',n:'清幺九',f:10,g:'limit',k:'limit',d:'只有幺九牌（1 及 9）的對對糊，沒有字牌',t:J(pung('m',1),pung('m',9),pung('p',1),pung('s',9),pair('s',1))},
+{id:'jiulian',n:'九蓮寶燈',f:10,g:'limit',k:'limit',d:'門前清、一門數牌 1112345678999，再加同門任何一隻',t:J(pung('m',1),TL.m(2)+TL.m(3)+TL.m(4)+TL.m(5)+TL.m(6)+TL.m(7)+TL.m(8),pung('m',9),TL.m(5))},
+{id:'dasi',n:'大四喜',f:13,g:'limit',k:'limit',d:'東、南、西、北四組刻子或槓子',t:J(pung('w',0),pung('w',1),pung('w',2),pung('w',3),pair('m',5))},
+{id:'shisan',n:'十三幺',f:13,g:'limit',k:'limit',d:'三門數牌的 1 及 9，加七隻字牌各一隻，再加其中一隻作將眼',t:TL.m(1)+TL.m(9)+TL.p(1)+TL.p(9)+TL.s(1)+TL.s(9)+TL.w(0)+TL.w(1)+TL.w(2)+TL.w(3)+TL.dr(0)+TL.dr(1)+TL.dr(2)+TL.m(1)},
+{id:'shiba',n:'十八羅漢',f:13,g:'limit',k:'limit',d:'四組槓子加一對將眼，成手十八隻牌',t:J(kong('m',3),kong('p',5),kong('s',7),kong('dr',1),pair('w',0))},
+{id:'tian',n:'天糊',f:13,g:'limit',k:'limit',d:'莊家開局補花後起手即糊'},
+{id:'di',n:'地糊',f:13,g:'limit',k:'limit',d:'閒家食莊家打出的第一隻牌'},
+{id:'ren',n:'人糊',f:13,g:'limit',k:'limit',d:'閒家第一輪自摸食糊（部分枱規只計 3 番）'}
+];
+const PM=Object.fromEntries(PAT.map(p=>[p.id,p]));
+const CONF=[['ping','dui','huayao','kan'],['hun','qing','xiaosi'],['gang','lian'],['men','kan'],['xiao','da']];
+const PUNGS=['dui','huayao','kan','xiao','da','xiaosi','menf','quan'];
+
+const sel=new Set(),dragons=new Set();let flowerSeat=0,cnote='';
+const solo={seat:0,quan:0,flowers:false};
+
+/* ---------- form state ---------- */
+const form={result:'win',winner:0,type:'discard',discarder:1,faan:3};
+function syncForm(){const g=active();if(!g)return;const st=curState(g);form.winner=st.d;form.discarder=(st.d+1)%4}
+function resetEntry(){
+  sel.clear();dragons.clear();flowerSeat=0;cnote='';
+  const g=active();form.result='win';form.type='discard';form.faan=g?g.rules.min:3;syncForm();
+}
+function setType(t){
+  form.type=t;
+  if(t==='self'){sel.add('self');sel.delete('qiang')}
+  else{sel.delete('self');['gang','lian','huahu'].forEach(i=>sel.delete(i))}
+  renderForm();renderCalc();
+}
+function nextText(g,st,nx){
+  const turned=nx.q!==st.q?'（轉圈）':'';
+  return `${WIND[nx.q]}圈 · ${g.players[nx.d]} ${nx.d===st.d?'連莊':'做莊'}${turned}`;
+}
+function buildRound(){
+  const g=active();if(!g)throw Error('請先建立牌局。');
+  const r=g.rules,st=curState(g);
+  const rd={quan:st.q,dealer:st.d,result:form.result,names:[...g.players],rules:clone(r)};
+  if(form.result==='draw'){Object.assign(rd,{w:null,d:null,self:false,f:0,delta:[0,0,0,0]});rd.next=advance(st,'draw',null,r);return rd}
+  const f=form.faan,w=form.winner,d=form.discarder,self=form.type==='self';
+  if(f<r.min)throw Error(`未達起糊番數（${r.min} 番）。`);
+  if(!self&&w===d)throw Error('食糊及出銃玩家不能相同。');
+  const u=unit(f,r),delta=[0,0,0,0];
+  if(self){const each=u*r.selfPay;for(let i=0;i<4;i++)if(i!==w){delta[i]-=each;delta[w]+=each}}
+  else{const s=discardSplit(u,r);for(let i=0;i<4;i++)if(i!==w){const a=i===d?s.d:s.o;delta[i]-=a;delta[w]+=a}}
+  Object.assign(rd,{f,w,d:self?null:d,self,delta});
+  rd.next=advance(st,'win',w,r);return rd;
+}
+
+/* ---------- render: current game ---------- */
+const totalsOf=g=>{const t=[0,0,0,0];g.rounds.forEach(x=>x.delta.forEach((v,i)=>t[i]+=v));return t};
+function renderBanner(g,st){
+  const b=$('banner');b.replaceChildren();b.style.setProperty('--wc',COL[WINDCOL[st.q]][0]);
+  b.append(el('div','bigw',WIND[st.q]));
+  const mid=el('div');mid.append(el('div','bt',WIND[st.q]+'圈'));
+  const bd=el('div','bd');const nm=el('b',null,g.players[st.d]);bd.append(document.createTextNode('莊家 '),nm,document.createTextNode(st.streak>0?`　連莊 ×${st.streak}`:'　未有連莊'));mid.append(bd);
+  b.append(mid);
+  const ws=el('div','bwinds');
+  g.players.forEach((p,i)=>{const wi=windOf(i,st),w=el('div','bw'+(i===st.d?' dealer':''));setCol(w,WINDCOL[wi]);w.append(el('b',null,WIND[wi]),document.createTextNode(p));ws.append(w)});
+  b.append(ws);
+}
+function statsOf(g){
+  return g.players.map((p,i)=>{
+    const s={ws:{n:0,a:0},wd:{n:0,a:0},ls:{n:0,a:0},ld:{n:0,a:0},lh:{n:0,a:0}};
+    g.rounds.forEach(x=>{
+      if(x.result==='draw')return;
+      const v=x.delta[i];
+      if(x.w===i){const t=x.self?s.ws:s.wd;t.n++;t.a+=v}
+      else if(x.self){s.ls.n++;s.ls.a+=v}
+      else if(x.d===i){s.ld.n++;s.ld.a+=v}
+      else if(v<0){s.lh.n++;s.lh.a+=v}
+    });
+    return s});
+}
+function statsBlock(s){
+  const box=el('div','st');
+  const grp=(cls,title,total,lines)=>{
+    const g=el('div','g '+cls),h=el('div','gt');h.append(el('span',null,title),el('span',null,total+' 鋪'));g.append(h);
+    lines.forEach(([lab,t])=>{const l=el('div','ln'+(t.n?'':' z'));l.append(el('span',null,`${lab} ${t.n} 次`),el('b',null,t.n?sgn(t.a):'–'));g.append(l)});
+    return g};
+  box.append(grp('w','食糊',s.ws.n+s.wd.n,[['自摸',s.ws],['食出銃',s.wd]]));
+  const ll=[['被人自摸',s.ls],['自己出銃',s.ld]];
+  if(s.lh.n)ll.push(['同枱分擔（半銃）',s.lh]);
+  box.append(grp('l','輸',s.ls.n+s.ld.n+s.lh.n,ll));
+  return box;
+}
+const capTxt=x=>(x.rules&&x.f>x.rules.max)?`（按 ${x.rules.max} 番封頂）`:'';
+function renderScores(g,st){
+  const t=totalsOf(g),box=$('scores'),S=statsOf(g);box.replaceChildren();
+  g.players.forEach((p,i)=>{const c=el('div','score');setCol(c,PLAYCOL[i]);
+    c.append(el('div','seat',`門風 ${WIND[windOf(i,st)]}${i===st.d?' · 莊':''}`),el('div','nm',p),el('div','amt '+(t[i]>0?'pos':t[i]<0?'neg':'zero'),(t[i]>0?'+':'')+money(t[i])),statsBlock(S[i]));box.append(c)});
+}
+function renderForm(){
+  const g=active();if(!g)return;const r=g.rules,st=curState(g);
+  if(form.faan<r.min)form.faan=r.min;if(form.faan>13)form.faan=13;
+  if(form.winner===form.discarder)form.discarder=(form.winner+1)%4;
+  $('resultChips').replaceChildren(chip('食糊',{col:'green',on:form.result==='win',click:()=>{form.result='win';renderForm()}}),chip('流局',{col:'gold',on:form.result==='draw',click:()=>{form.result='draw';renderForm()}}));
+  $('winBox').classList.toggle('hidden',form.result==='draw');
+  const pc=(i,key)=>chip(g.players[i],{badge:WIND[windOf(i,st)],dealer:i===st.d,col:PLAYCOL[i],on:form[key]===i,disabled:key==='discarder'&&i===form.winner,click:()=>{form[key]=i;renderForm();renderCalc()}});
+  $('winnerChips').replaceChildren(...g.players.map((p,i)=>pc(i,'winner')));
+  $('typeChips').replaceChildren(chip('出銃',{col:'red',on:form.type==='discard',click:()=>setType('discard')}),chip('自摸',{col:'green',on:form.type==='self',click:()=>setType('self')}));
+  $('discardWrap').classList.toggle('hidden',form.type==='self');
+  $('discardChips').replaceChildren(...g.players.map((p,i)=>pc(i,'discarder')));
+  const fc=[];for(let i=0;i<=13;i++)fc.push(chip(String(i),{col:TIERCOL[tierOf(i)],on:form.faan===i,disabled:i<r.min,click:()=>{form.faan=i;renderForm()}}));
+  $('faanChips').replaceChildren(...fc);
+  try{const v=buildRound(),n=g.rounds.length+1,pv=$('preview');pv.className='notice';
+    if(v.result==='draw')pv.textContent=`第 ${n} 鋪 · 流局，沒有輸贏 · 下一鋪：${nextText(g,st,v.next)}`;
+    else{const u=unit(v.f,r);pv.textContent=`第 ${n} 鋪 · ${v.f} 番${v.f>r.max?`（按 ${r.max} 番封頂）`:''} · 每份 ${money(u)} · ${g.players[v.w]} 收 ${money(v.delta[v.w])}；`+v.delta.map((x,i)=>i===v.w?'':g.players[i]+' '+money(x)).filter(Boolean).join('、')+` · 下一鋪：${nextText(g,st,v.next)}`}
+  }catch(e){$('preview').className='notice gold';$('preview').textContent=e.message}
+}
+function renderRounds(g){
+  const box=$('rounds');box.replaceChildren();
+  if(!g.rounds.length)box.append(el('div','empty','尚未有紀錄'));
+  const runs=[];
+  g.rounds.forEach((x,k)=>{const last=runs[runs.length-1];if(last&&last.q===x.quan)last.items.push([x,k+1]);else runs.push({q:x.quan,items:[[x,k+1]]})});
+  runs.reverse().forEach(run=>{
+    const h=el('div','qh');setCol(h,WINDCOL[run.q]);h.append(el('span',null,WIND[run.q]+'圈'),el('small',null,`（${run.items.length} 鋪）`));box.append(h);
+    run.items.slice().reverse().forEach(([x,n])=>{
+      const row=el('div','rnd'),l=el('div'),ctxt=`莊家 ${x.names[x.dealer]}`;
+      if(x.result==='draw'){setCol(row,'ink');l.append(el('b',null,`第 ${n} 鋪 `),document.createTextNode('流局'),el('span','rs',ctxt));row.append(l,el('span','amt zero','±$0'))}
+      else{setCol(row,PLAYCOL[x.w]);l.append(el('b',null,`第 ${n} 鋪 `),document.createTextNode(`${x.names[x.w]} ${x.self?'自摸':'食糊'}${x.d!=null?`（${x.names[x.d]} 出銃）`:''} · ${x.f} 番${capTxt(x)}`),el('span','rs',ctxt));row.append(l,el('span','amt','+'+money(x.delta[x.w])))}
+      box.append(row)})});
+  $('undo').disabled=!g.rounds.length;
+}
+let viewId=null;
+const ruleText=g=>{const r=rulesOf(g),m={half:'半辣上',full:'辣辣上',custom:'自訂金額表'}[r.method];
+  return[`${r.min} 番起糊`,`${r.max} 番封頂`,m+(r.method==='custom'?'':`（底 ${money(r.base)}）`),r.payment==='half'?'半銃':'全銃',`自摸每家 ${r.selfPay} 份`,`流局${r.drawStay?'連莊':'輪莊'}`,r.flowers?'打花牌':'不打花'].join(' · ')};
+const sgn=v=>v>0?'+'+money(v):v<0?money(v):'–';
+function reopenGame(g){ask('重開此牌局？目前牌局會自動封存。',()=>{data.current=g.id;persist();syncForm();loadSettings(g);render();showTab('home')})}
+function deleteGame(g){ask(`確定刪除「${g.name}」整個牌局（${g.rounds.length} 鋪紀錄）？此操作不能復原。`,()=>{data.games=data.games.filter(x=>x.id!==g.id);if(viewId===g.id)viewId=null;persist();renderArchive();say('已刪除牌局',true)})}
+function copyGame(g){
+  const go=()=>{data.current=null;persist();loadSettings(null);
+    draft=rulesOf(g);customTouched=!!(g.rules&&g.rules.method==='custom');draftStart={q:0,d:0};
+    $('setName').value=g.name;$('setDate').value=today();
+    for(let i=0;i<4;i++)$('p'+i).value=g.players[i];
+    $('baseInput').value=draft.base;
+    renderSettings();render();showTab('settings');
+    say('已複製牌局：玩家及全部規則已帶入，日期設為今天。可按「隨機排位」，再按「建立牌局」',true)};
+  if(active())ask('建立新牌局會封存目前牌局，確定繼續？',go);else go();
+}
+function gameButtons(g,detail){
+  const ab=el('div','ab');
+  if(!detail)ab.append(btn('btn sm green','查看紀錄',()=>{viewId=g.id;renderArchive()}));
+  else ab.append(btn('btn sm','← 返回列表',()=>{viewId=null;renderArchive()}));
+  ab.append(btn('btn sm','重開牌局',()=>reopenGame(g)),btn('btn sm','複製牌局',()=>copyGame(g)),btn('btn sm danger',detail?'刪除牌局':'刪除',()=>deleteGame(g)));
+  return ab;
+}
+function renderDetail(g,box){
+  box.replaceChildren();
+  const head=el('div','top');head.style.alignItems='center';
+  const l=el('div'),h=el('h2',null,g.name);h.style.marginBottom='4px';
+  const draws=g.rounds.filter(x=>x.result==='draw').length;
+  l.append(h,el('div','hint',`${g.date} · 共 ${g.rounds.length} 鋪${draws?`（其中流局 ${draws} 鋪）`:''}`));
+  head.append(l,gameButtons(g,true));box.append(head);
+  box.append(el('p','hint','規則：'+ruleText(g)));
+  const t=totalsOf(g),sc=el('div','scores'),S=statsOf(g);
+  g.players.forEach((p,i)=>{const c=el('div','score');setCol(c,PLAYCOL[i]);
+    c.append(el('div','seat',WIND[i]+'位'),el('div','nm',p),el('div','amt '+(t[i]>0?'pos':t[i]<0?'neg':'zero'),(t[i]>0?'+':'')+money(t[i])),statsBlock(S[i]));
+    sc.append(c)});
+  box.append(sc);
+  const wrap=el('div','tw');wrap.style.marginTop='18px';
+  const tb=el('table','rt'),hr=el('tr');
+  ['鋪','圈 · 莊家','結果','番'].forEach((x,i)=>hr.append(el('th',i===3?'n':'',x)));
+  g.players.forEach((p,i)=>{const th=el('th','n',p);th.style.color=COL[PLAYCOL[i]][0];hr.append(th)});
+  const thead=el('thead');thead.append(hr);tb.append(thead);
+  const body=el('tbody');
+  g.rounds.forEach((x,k)=>{
+    const tr=el('tr',x.result==='draw'?'draw':'');
+    const res=x.result==='draw'?'流局':`${x.names[x.w]} ${x.self?'自摸':'食糊'}${x.d!=null?`（${x.names[x.d]} 出銃）`:''}`;
+    tr.append(el('td',null,String(k+1)),el('td',null,`${WIND[x.quan]}圈 · ${x.names[x.dealer]}`),el('td',null,res),el('td','n',x.result==='draw'?'–':x.f+capTxt(x)));
+    x.delta.forEach(v=>tr.append(el('td','n '+(v>0?'pos':v<0?'neg':''),sgn(v))));
+    body.append(tr)});
+  tb.append(body);
+  const fr=el('tr'),lab=el('td',null,'合計');lab.colSpan=4;fr.append(lab);
+  t.forEach(v=>fr.append(el('td','n '+(v>0?'pos':v<0?'neg':'zero'),sgn(v))));
+  const tf=el('tfoot');tf.append(fr);tb.append(tf);
+  wrap.append(tb);box.append(wrap);
+  if(!g.rounds.length)box.append(el('div','empty','此牌局沒有紀錄'));
+  box.append(el('p','hint','金額按每鋪當時的計分規則計算。'));
+}
+function renderArchive(){
+  const vg=viewId&&data.games.find(g=>g.id===viewId&&g.id!==data.current);
+  if(!vg)viewId=null;
+  $('archList').classList.toggle('hidden',!!vg);$('archDetail').classList.toggle('hidden',!vg);
+  if(vg){renderDetail(vg,$('archDetail'));return}
+  const box=$('archives');box.replaceChildren();
+  const arr=data.games.filter(g=>g.id!==data.current).slice().reverse();
+  if(!arr.length){box.append(el('div','empty','暫時沒有歷史牌局'));return}
+  arr.forEach(g=>{
+    const row=el('div','arch'),info=el('div');info.append(el('b',null,g.name),el('div','hint',`${g.date} · ${g.rounds.length} 鋪`));
+    const t=totalsOf(g),mini=el('div');g.players.forEach((p,i)=>{const m=el('span','mini');m.textContent=`${p} ${t[i]>0?'+':''}${money(t[i])}`;m.style.color=t[i]>0?COL.green[0]:t[i]<0?COL.red[0]:COL.blue[0];mini.append(m)});info.append(mini);
+    row.append(info,gameButtons(g,false));box.append(row)});
+}
+function render(){
+  const g=active();
+  $('empty').classList.toggle('hidden',!!g);$('live').classList.toggle('hidden',!g);$('closeGame').classList.toggle('hidden',!g);
+  $('heading').textContent=g?g.name:'開始你的雀局';
+  $('subheading').textContent=g?`${g.date} · 已記錄 ${g.rounds.length} 鋪 · 進行中`:'建立牌局後，即可記錄每鋪輸贏。';
+  if(g){const st=curState(g);renderBanner(g,st);renderScores(g,st);renderForm();renderRounds(g)}
+  renderArchive();renderCalc();
+}
+$('saveRound').addEventListener('click',()=>{try{const g=active(),v=buildRound(),n=g.rounds.length+1;g.rounds.push(v);persist();resetEntry();render();renderSettings();
+  say(v.result==='draw'?`已儲存第 ${n} 鋪：流局`:`已儲存第 ${n} 鋪：${g.players[v.w]} 收 ${money(v.delta[v.w])}`,true)}catch(e){say(e.message,false)}});
+$('undo').addEventListener('click',()=>{const g=active();if(g&&g.rounds.length)ask(`確定刪除第 ${g.rounds.length} 鋪？圈風及莊家會還原，此操作不能復原。`,()=>{g.rounds.pop();persist();syncForm();render();renderSettings();say('已刪除最後一鋪',true)})});
+$('openCalc').addEventListener('click',()=>showTab('calc'));
+
+/* ---------- calculator ---------- */
+function ctx(){
+  const g=active();
+  if(g){const st=curState(g);return{game:true,g,st,seat:windOf(form.winner,st),quan:st.q,flowers:!!g.rules.flowers,rules:g.rules}}
+  return{game:false,seat:solo.seat,quan:solo.quan,flowers:solo.flowers,rules:defaultRules()};
+}
+const exclusiveIds=()=>[...sel].filter(id=>PM[id]&&PM[id].k!=='normal');
+function dropIds(ids,rm){ids.forEach(id=>{if(sel.has(id)){sel.delete(id);rm.push(PM[id].n)}})}
+function dropExclusive(rm){dropIds(exclusiveIds(),rm)}
+function dropDragons(rm){if(dragons.size){dragons.clear();rm.push('三元牌')}}
+function finish(rm,extra){cnote=[extra,rm.length?`已取消「${rm.join('、')}」（與所選番種互斥或已包含）。`:''].filter(Boolean).join(' ');renderCalc()}
+function forceSelf(){form.type='self';sel.add('self');sel.delete('qiang');renderForm()}
+function togglePat(id){
+  const p=PM[id],rm=[];let extra='';
+  if(id==='self'&&form.type!=='self'){cnote='';setType('self');return}
+  if(sel.has(id)){sel.delete(id);cnote='';renderCalc();return}
+  if(p.k!=='normal'){
+    [...sel].forEach(x=>{if(x!=='self'){sel.delete(x);rm.push(PM[x].n)}});
+    dropDragons(rm);if(flowerSeat){flowerSeat=0;rm.push('正花')}
+    sel.add(id);
+    if(id==='huahu'){forceSelf();extra='花糊已包含自摸 1 番。'}
+    finish(rm,extra);return;
+  }
+  dropExclusive(rm);
+  CONF.forEach(set=>{if(set.includes(id))dropIds(set.filter(x=>x!==id),rm)});
+  if(id==='ping'){dropIds(PUNGS,rm);dropDragons(rm)}
+  if(PUNGS.includes(id))dropIds(['ping'],rm);
+  if(id==='xiao'||id==='da')dropDragons(rm);
+  if(id==='wu'){dropIds(['tai'],rm);if(flowerSeat){flowerSeat=0;rm.push('正花')}}
+  if(id==='tai'){dropIds(['wu'],rm);if(flowerSeat>1){flowerSeat=1;extra='同一套的正花不再另計，正花已調整為最多 1 隻。'}}
+  sel.add(id);
+  if(id==='qiang'&&form.type!=='discard'){form.type='discard';sel.delete('self');['gang','lian','huahu'].forEach(i=>sel.delete(i));extra='搶槓屬食出銃，已切換為「出銃」。';renderForm()}
+  if((id==='gang'||id==='lian')&&form.type!=='self'){forceSelf();extra='已切換為「自摸」並加入自摸 1 番。'}
+  finish(rm,extra);
+}
+function toggleDragon(i){
+  if(sel.has('xiao')||sel.has('da'))return;
+  const rm=[];let extra='';dropExclusive(rm);dropIds(['ping'],rm);
+  if(dragons.has(i))dragons.delete(i);
+  else if(dragons.size>=2){dragons.clear();sel.add('da');extra='三組三元牌已集齊，已轉為「大三元」（8 番）。'}
+  else dragons.add(i);
+  finish(rm,extra);
+}
+function setZheng(k){
+  const rm=[];let extra='';dropExclusive(rm);dropIds(['wu'],rm);
+  if(sel.has('tai')&&k>1){k=1;extra='已有一台花，同一套的正花不再另計，最多 1 隻。'}
+  flowerSeat=k;finish(rm,extra);
+}
+function computeItems(c){
+  const ex=exclusiveIds()[0];
+  if(ex){const p=PM[ex],a=[{n:p.n,f:p.f}];if(ex==='huahu')a.push({n:'自摸',f:1});return a}
+  const a=[];
+  PAT.forEach(p=>{
+    if(p.k!=='normal'||!sel.has(p.id))return;
+    let n=p.n;if(p.id==='menf')n=`門風（${WIND[c.seat]}）`;if(p.id==='quan')n=`圈風（${WIND[c.quan]}）`;
+    a.push({n,f:p.f});
+  });
+  [...dragons].sort().forEach(i=>a.push({n:'三元牌 '+DR[i],f:1}));
+  if(flowerSeat)a.push({n:`正花 ×${flowerSeat}`,f:flowerSeat});
+  return a;
+}
+function infoOf(id,c){
+  if(id==='dragons')return{n:'三元牌',f:'每組 1 番',d:'中、發、白刻子或槓子，每組 1 番；最多計 2 組，集齊 3 組會自動轉為大三元。',t:J(pung('dr',0),pung('dr',1),pung('dr',2))};
+  if(id==='zheng'){const n=c.seat+1;return{n:'正花',f:'每隻 1 番',d:`第 ${n} 號花（${WIND[c.seat]}位）每隻 1 番，春夏秋冬及梅蘭菊竹各有一隻`,t:TL.season(n)+TL.plant(n)}}
+  const p=PM[id];let n=p.n,d=p.d,t=p.t;
+  if(id==='menf'){const w=c.seat;n=`門風（${WIND[w]}）`;d=`${c.game?'食糊玩家':'自己'}的門風是「${WIND[w]}」：${WIND[w]}風刻子或槓子`;t=pung('w',w)}
+  if(id==='quan'){const w=c.quan;n=`圈風（${WIND[w]}）`;d=`目前是${WIND[w]}圈：${WIND[w]}風刻子或槓子`+(c.seat===c.quan?`。門風與圈風同為${WIND[w]}，兩項可同時計算（雙番${WIND[w]}）`:'');t=pung('w',w)}
+  return{n,f:p.f+' 番',d,t};
+}
+function openInfo(id,col){
+  const i=infoOf(id,ctx()),box=$('infoBody');box.replaceChildren();
+  const h=el('div','ih'),pill=el('span','ipill',i.f);h.style.color=COL[col][0];pill.style.background=COL[col][0];h.append(el('b',null,i.n),pill);
+  box.append(h,el('p','id',i.d));if(i.t)box.append(el('div','it',i.t));
+  $('info').querySelector('.dlg').style.borderTopColor=COL[col][0];
+  $('info').classList.remove('hidden');$('infoClose').focus();
+}
+const closeInfo=()=>$('info').classList.add('hidden');
+$('infoClose').addEventListener('click',closeInfo);
+$('info').addEventListener('click',e=>{if(e.target===$('info'))closeInfo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+function infoBtn(id,col,label){const b=btn('inf',null,()=>openInfo(id,col));b.setAttribute('aria-label',label+' 牌例說明');b.append(el('span','ic','i'));return b}
+function pw(id,gr,c){
+  const p=PM[id],on=sel.has(id);
+  let label=p.n;if(id==='menf')label='門風 '+WIND[c.seat];if(id==='quan')label='圈風 '+WIND[c.quan];
+  const dim=(id==='self'&&form.type!=='self')||(id==='qiang'&&form.type!=='discard');
+  const w=el('span','pw'+(on?' on':'')+(dim?' dim':''));w.dataset.id=id;setCol(w,gr.c);
+  const b=btn('pc',null,()=>togglePat(id));b.setAttribute('aria-pressed',on?'true':'false');
+  b.append(el('span',null,label),el('i',null,String(p.f)));
+  w.append(b,infoBtn(id,gr.c,label));return w;
+}
+function multi(id,gr,label,btns){
+  const w=el('span','mw');w.dataset.id=id;setCol(w,gr.c);
+  const l=el('span','ml');l.append(el('span',null,label),infoBtn(id,gr.c,label));w.append(l);
+  btns.forEach(x=>{const b=btn('mi'+(x.on?' on':''),x.t,x.click);b.disabled=!!x.disabled;b.setAttribute('aria-pressed',x.on?'true':'false');w.append(b)});
+  return w;
+}
+function crow(label,kids,id,col){const r=el('div','cg'),l=el('div','gl',label),cc=el('div','gc');setCol(l,col||'ink');if(id)cc.id=id;cc.append(...kids);r.append(l,cc);return r}
+function renderCtx(c){
+  const box=$('calcCtx');box.replaceChildren();
+  const type=[chip('出銃',{sm:1,col:'red',on:form.type==='discard',click:()=>setType('discard')}),chip('自摸',{sm:1,col:'green',on:form.type==='self',click:()=>setType('self')})];
+  if(c.game){
+    const g=c.g,st=c.st;
+    box.append(crow('食糊',g.players.map((p,i)=>chip(p,{sm:1,badge:WIND[windOf(i,st)],dealer:i===st.d,col:PLAYCOL[i],on:form.winner===i,click:()=>{form.winner=i;if(form.discarder===i)form.discarder=(i+1)%4;renderForm();renderCalc()}}))));
+    box.append(crow('方式',type,'calcTypeChips'));
+    box.append(el('p','hint cn',`${g.name} · ${WIND[st.q]}圈 · 莊家 ${g.players[st.d]} · ${g.players[form.winner]} 的門風：${WIND[c.seat]}${g.rules.flowers?'':' · 不打花'}`));
+  }else{
+    box.append(crow('門風',WIND.map((w,i)=>chip(w,{sm:1,col:WINDCOL[i],on:solo.seat===i,click:()=>{solo.seat=i;renderCalc()}}))));
+    box.append(crow('圈風',WIND.map((w,i)=>chip(w+'圈',{sm:1,col:WINDCOL[i],on:solo.quan===i,click:()=>{solo.quan=i;renderCalc()}}))));
+    box.append(crow('花牌',[chip('不打花',{sm:1,col:'blue',on:!solo.flowers,click:()=>{solo.flowers=false;renderCalc()}}),chip('打花牌',{sm:1,col:'plum',on:solo.flowers,click:()=>{solo.flowers=true;renderCalc()}})]));
+    box.append(crow('方式',type,'calcTypeChips'));
+    box.append(el('p','hint cn','尚未建立牌局，以上為獨立計算的設定。'));
+  }
+}
+let limitOpen=false;const phoneMQ=window.matchMedia?window.matchMedia('(max-width:560px)'):null;
+const isPhone=()=>!!(phoneMQ&&phoneMQ.matches);
+if(phoneMQ&&phoneMQ.addEventListener)phoneMQ.addEventListener('change',()=>renderCalc());
+function renderCalc(){
+  const c=ctx(),r=c.rules;
+  if(!c.flowers){['wu','tai','huahu','dahua'].forEach(i=>sel.delete(i));flowerSeat=0}
+  renderCtx(c);
+  const box=$('patternGroups');box.replaceChildren();
+  GROUPS.forEach(gr=>{
+    if(gr.k==='flower'&&!c.flowers)return;
+    const kids=[];
+    if(gr.k==='limit'&&isPhone()&&!limitOpen&&!exclusiveIds().some(id=>PM[id].k==='limit')){
+      box.append(crow(gr.n,[chip('展開 '+PAT.filter(p=>p.g==='limit').length+' 款例牌 ▾',{sm:1,col:'ink',click:()=>{limitOpen=true;renderCalc()}})],null,gr.c));return}
+    PAT.forEach(p=>{if(p.g!==gr.k)return;
+      if(p.special==='dragons'){const lock=sel.has('xiao')||sel.has('da');kids.push(multi('dragons',gr,'三元牌',[0,1,2].map(i=>({t:DR[i],on:dragons.has(i),disabled:lock,click:()=>toggleDragon(i)}))))}
+      else if(p.special==='zheng')kids.push(multi('zheng',gr,'正花',[1,2].map(k=>({t:k+' 隻',on:flowerSeat===k,click:()=>setZheng(flowerSeat===k?0:k)}))));
+      else kids.push(pw(p.id,gr,c))});
+    if(gr.k==='limit'&&isPhone()&&limitOpen)kids.push(chip('收起 ▴',{sm:1,col:'ink',click:()=>{limitOpen=false;renderCalc()}}));
+    box.append(crow(gr.n,kids,null,gr.c))});
+  const items=computeItems(c),sum=items.reduce((a,p)=>a+p.f,0),u=unit(sum,r);
+  $('calcTotal').textContent=sum+' 番'+(sum>r.max?`（按 ${r.max} 番計）`:'');
+  const pills=$('calcPills');pills.replaceChildren();items.forEach(p=>pills.append(el('span','pill',`${p.n} ${p.f}`)));
+  const pay=$('calcPay');pay.replaceChildren();
+  const each=u*r.selfPay,mk=(t,on)=>el('span','pp'+(on?' on':''),t);
+  if(items.length)pay.append(mk('每份 '+money(u)+(c.game?'':'（預設規則）')),mk(`出銃：贏家收 ${money(4*u)}`,form.type==='discard'),mk(`自摸：贏家收 ${money(3*each)}`,form.type==='self'));
+  const w=$('calcWarn');w.replaceChildren();
+  if(cnote)w.append(el('div','wn',cnote));
+  if(items.length&&sum<r.min)w.append(el('div','wn',`未達目前 ${r.min} 番起糊門檻。`));
+  if(exclusiveIds().some(id=>PM[id].k==='limit'))w.append(el('div','wn','例牌獨立計算，直接計最高番數；超過封頂番數時按封頂計。'));
+}
+$('clear').addEventListener('click',()=>{sel.clear();dragons.clear();flowerSeat=0;cnote='';if(form.type==='self')sel.add('self');renderCalc()});
+$('apply').addEventListener('click',()=>{
+  if(!active()){say('請先建立牌局。',false);return}
+  const items=computeItems(ctx());if(!items.length){say('請先選擇番種。',false);return}
+  const sum=items.reduce((a,p)=>a+p.f,0);form.result='win';form.faan=Math.min(13,sum);
+  renderForm();showTab('home');say(sum>13?`已帶入 13 番（合計 ${sum} 番，上限 13 番）`:`已帶入 ${sum} 番`,true);
+});
+
+/* ---------- settings ---------- */
+let draft=defaultRules(),draftStart={q:0,d:0},customTouched=false,cells=[];
+function loadSettings(g){
+  draft=rulesOf(g);draftStart=g?{q:g.start.q,d:g.start.d}:{q:0,d:0};customTouched=!!g&&!!g.rules&&g.rules.method==='custom';
+  $('setName').value=g?g.name:'';$('setDate').value=g?g.date:today();
+  for(let i=0;i<4;i++)$('p'+i).value=g&&g.players?g.players[i]:'';
+  $('baseInput').value=draft.base;
+  $('saveSettings').textContent=g?'儲存設定':'建立牌局';
+  $('setTitle').textContent=g?'牌局設定（修改只影響之後的紀錄）':'建立新牌局';
+  renderSettings();
+}
+function renderStart(){
+  const g=active(),lock=!!g&&g.rounds.length>0;$('shuffle').disabled=lock;
+  $('startQuan').replaceChildren(...WIND.map((w,i)=>chip(w+'圈',{col:WINDCOL[i],on:draftStart.q===i,disabled:lock,click:()=>{draftStart.q=i;renderStart()}})));
+  $('startDealer').replaceChildren(...[0,1,2,3].map(i=>chip($('p'+i).value.trim()||WIND[i]+'位',{badge:WIND[i],col:PLAYCOL[i],on:draftStart.d===i,disabled:lock,click:()=>{draftStart.d=i;renderStart()}})));
+  $('startHint').textContent=lock?'此牌局已有紀錄，圈風及莊家由紀錄自動推算；刪除全部紀錄後才可更改開局設定。':'通常由東位玩家做莊、東圈開始；中途接手的牌局可在此指定。';
+}
+for(let i=0;i<4;i++)$('p'+i).addEventListener('input',renderStart);
+function renderSettings(){
+  renderStart();
+  $('drawCards').replaceChildren(
+    optCard({title:'流局後莊家連莊',desc:'流局後同一莊家繼續做莊',col:'green',on:draft.drawStay,click:()=>{draft.drawStay=true;renderSettings()}}),
+    optCard({title:'流局後輪莊',desc:'流局後由下家做莊',col:'blue',on:!draft.drawStay,click:()=>{draft.drawStay=false;renderSettings()}}));
+  $('flowerCards').replaceChildren(
+    optCard({title:'不打花',desc:'不計無花、正花等番種',col:'blue',on:!draft.flowers,click:()=>{draft.flowers=false;renderSettings()}}),
+    optCard({title:'打花牌',desc:'番數計算器會加入無花、正花、一台花、花糊等',col:'plum',on:draft.flowers,click:()=>{draft.flowers=true;renderSettings()}}));
+  const mk=(key,fn)=>{const a=[];for(let i=0;i<=13;i++)a.push(chip(String(i),{col:TIERCOL[tierOf(i)],on:draft[key]===i,disabled:key==='max'&&i<draft.min,click:()=>fn(i)}));return a};
+  $('minChips').replaceChildren(...mk('min',i=>{draft.min=i;if(draft.max<i)draft.max=i;renderSettings()}));
+  $('maxChips').replaceChildren(...mk('max',i=>{draft.max=i;renderSettings()}));
+  const M=[['half','半辣上','四番內每番加倍；其後每兩番加倍，中間一番加一半','gold'],['full','辣辣上','每加一番，金額加倍','red'],['custom','自訂金額表','在下方表格自行輸入每一番的金額','blue']];
+  $('methodCards').replaceChildren(...M.map(m=>optCard({title:m[1],desc:m[2],col:m[3],on:draft.method===m[0],click:()=>{
+    if(m[0]==='custom'&&!customTouched){const keep={...draft};draft.custom=Array.from({length:14},(_,i)=>r2(unit(i,{...keep,max:13})))}
+    draft.method=m[0];renderSettings()}})));
+  $('baseGroup').classList.toggle('hidden',draft.method==='custom');
+  renderBaseChips();
+  const P=[['full','全銃','出銃者獨付四份','red'],['half','半銃','出銃者付兩份，其餘兩家各付一份','green']];
+  $('payCards').replaceChildren(...P.map(m=>optCard({title:m[1],desc:m[2],col:m[3],on:draft.payment===m[0],click:()=>{draft.payment=m[0];renderSettings()}})));
+  $('selfChips').replaceChildren(...[1,1.5,2,2.5,3].map(v=>chip(`每家 ${v} 份`,{col:'green',on:draft.selfPay===v,click:()=>{draft.selfPay=v;renderSettings()}})));
+  renderTable();
+}
+function renderBaseChips(){
+  $('baseChips').replaceChildren(...[0.25,0.5,1,2,5,10].map(v=>chip('$'+v,{col:'gold',on:draft.base===v,click:()=>{draft.base=v;$('baseInput').value=v;renderSettings()}})));
+}
+$('baseInput').addEventListener('input',()=>{const v=Number($('baseInput').value);if($('baseInput').value!==''&&Number.isFinite(v)&&v>0){draft.base=v;renderBaseChips();refreshCells()}});
+function renderTable(){
+  const tb=$('mtBody');tb.replaceChildren();cells=[];
+  $('mtHint').textContent=draft.method==='custom'?'自訂金額：請在「每份金額」欄直接輸入（起糊至封頂各番），其餘欄位會自動計算。':'金額按以上設定自動計算，請核對是否符合預期。灰色為未達起糊；超過封頂的番數按封頂計。';
+  for(let i=0;i<=13;i++){
+    const tr=el('tr','t'+tierOf(i)+(i<draft.min?' off':i>draft.max?' cap':''));
+    const c1=el('td'),c2=el('td'),c3=el('td'),c4=el('td');
+    c1.append(el('span','big',i+' 番'));
+    const tag=i<draft.min?'未達起糊':i===draft.min?'起糊':i>draft.max?`按 ${draft.max} 番`:i===draft.max?'封頂':'';
+    if(tag)c1.append(el('span','tag',tag));
+    let u;
+    if(draft.method==='custom'&&i>=draft.min&&i<=draft.max){
+      u=document.createElement('input');u.type='number';u.min='0';u.step='0.01';u.value=draft.custom[i];u.setAttribute('aria-label',i+' 番每份金額');
+      u.addEventListener('input',()=>{draft.custom[i]=u.value===''?NaN:Number(u.value);customTouched=true;refreshCells()});
+    }else u=el('span','big');
+    c2.append(u);
+    const w3=el('span','big'),s3=el('span','tiny'),w4=el('span','big'),s4=el('span','tiny');
+    c3.append(w3,s3);c4.append(w4,s4);tr.append(c1,c2,c3,c4);tb.append(tr);
+    cells[i]={u,w3,s3,w4,s4};
+  }
+  refreshCells();
+}
+function refreshCells(){
+  for(let i=0;i<=13;i++){
+    const c=cells[i];if(!c)continue;
+    const raw=unit(i,draft),u=Number.isFinite(raw)?raw:0,s=discardSplit(u,draft),each=u*draft.selfPay;
+    if(c.u.tagName!=='INPUT')c.u.textContent=money(u);
+    c.w3.textContent=money(4*u);c.s3.textContent=`出銃者付 ${money(s.d)}`+(s.o?` · 其餘各 ${money(s.o)}`:' · 其餘不用付');
+    c.w4.textContent=money(3*each);c.s4.textContent=`每家付 ${money(each)}`;
+  }
+}
+function readSettings(){
+  const players=WIND.map((s,i)=>$('p'+i).value.trim()||s+'位');
+  if(new Set(players).size!==4)throw Error('四位玩家姓名不可重複。');
+  if(draft.method!=='custom'&&!(draft.base>0))throw Error('請輸入有效的每份底數。');
+  if(draft.method==='custom'){for(let i=draft.min;i<=draft.max;i++)if(!Number.isFinite(draft.custom[i])||draft.custom[i]<0)throw Error(`請輸入 ${i} 番的有效金額。`)}
+  return{name:$('setName').value.trim()||'未命名雀局',date:$('setDate').value||today(),players,rules:clone(draft)};
+}
+$('saveSettings').addEventListener('click',()=>{
+  try{const d=readSettings();let g=active();
+    if(g){Object.assign(g,d);if(!g.rounds.length)g.start={...draftStart}}
+    else{g={...d,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),rounds:[],start:{...draftStart}};data.games.push(g);data.current=g.id}
+    persist();syncForm();render();renderSettings();showTab('home');say('牌局已儲存',true);
+  }catch(e){say(e.message,false)}
+});
+function rnd(n){if(window.crypto&&crypto.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}return Math.floor(Math.random()*n)}
+$('shuffle').addEventListener('click',()=>{
+  const g=active();if(g&&g.rounds.length){say('牌局已有紀錄，不能重新排位。',false);return}
+  const v=[0,1,2,3].map(i=>$('p'+i).value.trim());
+  if(v.some(x=>!x)){say('請先輸入四位玩家姓名，或在歷史牌局按「複製牌局」。',false);return}
+  if(new Set(v).size!==4){say('四位玩家姓名不可重複。',false);return}
+  const a=v.slice();for(let i=3;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  a.forEach((x,i)=>$('p'+i).value=x);renderStart();
+  say('已隨機排位：'+a.map((x,i)=>WIND[i]+' '+x).join('、'),true);
+});
+function newGame(){
+  const go=()=>{data.current=null;persist();loadSettings(null);render();showTab('settings')};
+  if(active())ask('建立新牌局會封存目前牌局，確定繼續？',go);else go();
+}
+$('closeGame').addEventListener('click',()=>{
+  const g=active();if(!g)return;
+  ask(`結束「${g.name}」？牌局會存入歷史牌局（共 ${g.rounds.length} 鋪），之後可隨時重開。`,()=>{
+    const nm=g.name;data.current=null;persist();resetEntry();loadSettings(null);render();showTab('home');
+    say(`已結束「${nm}」，已存入歷史牌局`,true)})
+});
+$('newGame').addEventListener('click',newGame);$('start').addEventListener('click',newGame);
+
+syncForm();loadSettings(active());render();
+})();
+</script>
+</body>
+</html>
